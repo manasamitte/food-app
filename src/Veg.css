@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f8f5; font-family: "DM Sans", sans-serif; }
+
+.veg-page { min-height: 100vh; padding: 36px clamp(16px, 5vw, 72px) 60px; color: #292b29; }
+.veg-header { display: flex; align-items: end; justify-content: space-between; gap: 20px; max-width: 1400px; margin: 0 auto 28px; padding-bottom: 20px; border-bottom: 1px solid #e7e8e5; }
+.veg-kicker { margin: 0 0 6px; color: #4e8b56; font-size: .72rem; font-weight: 700; letter-spacing: .13em; }
+.veg-header h1 { margin: 0; color: #292b29; font-family: "Manrope", sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.04em; }
+.veg-subtitle { margin: 5px 0 0; color: #777b77; font-size: .95rem; }
+.veg-count { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #e6e7e4; border-radius: 20px; background: #fff; color: #6f746e; font-size: .82rem; }
+.veg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 18px; max-width: 1400px; margin: 0 auto; }
+.veg-card { overflow: hidden; border: 1px solid #e8e9e6; border-radius: 12px; background: #fff; transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+.veg-card:hover { transform: translateY(-3px); border-color: #cbdcc9; box-shadow: 0 10px 24px rgba(48, 78, 47, .1); }
+.veg-image-wrap { position: relative; height: 165px; overflow: hidden; background: linear-gradient(145deg, #edf3e9, #faf8f4); }
+.veg-image { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease; }
+.veg-card:hover .veg-image { transform: scale(1.06); }
+.veg-badge { position: absolute; z-index: 1; top: 11px; left: 11px; padding: 4px 7px; border-radius: 4px; background: #edf5e9; color: #477947; font-size: .59rem; font-weight: 700; letter-spacing: .06em; }
+.veg-details { padding: 13px 14px 14px; }
+.veg-category { margin: 0 0 4px; color: #92938f; font-size: .68rem; }
+.veg-card h2 { overflow: hidden; margin: 0; color: #30312f; font-size: .98rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.veg-unit { margin: 5px 0 12px; color: #777b77; font-size: .8rem; }
+.veg-buy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid #f0f0ee; }
+.veg-price { margin: 0; color: #292b29; font-size: 1.05rem; font-weight: 700; }
+.veg-price span { margin-right: 2px; font-size: .85rem; }
+.veg-add-button { min-width: 72px; padding: 8px 14px; border: 1px solid #568c58; border-radius: 6px; background: #fff; color: #477c4b; cursor: pointer; font: inherit; font-size: .75rem; font-weight: 700; transition: background 150ms ease, color 150ms ease; }
+.veg-add-button:hover { background: #4e8752; color: #fff; }
+.veg-add-button:focus-visible { outline: 3px solid rgba(78, 135, 82, .25); outline-offset: 2px; }
+
+@media (max-width: 540px) {
+  .veg-page { padding: 24px 14px 40px; }
+  .veg-header { align-items: start; }
+  .veg-count { margin-top: 20px; }
+  .veg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .veg-image-wrap { height: 135px; }
+  .veg-details { padding: 11px; }
+  .veg-card h2 { font-size: .9rem; }
+  .veg-add-button { min-width: 60px; padding: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veg-card, .veg-image, .veg-add-button { transition: none; }
+}

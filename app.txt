@@ -1,0 +1,38 @@
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import Home from "./Home";
+import Veg from "./Veg";
+import NonVeg from "./NonVeg";
+import AboutUs from "./AboutUs";
+import Refreshments from "./Refreshments";
+import SignIn from "./SignIn";
+import SignUp from "./SignUp";
+import ShopCategoryNav from "./ShopCategoryNav";
+
+function App() {
+  return (
+    <>
+      <BrowserRouter>
+        <Link to='/home'></Link>
+        <Link to='/veg'></Link>
+        <Link to='/nonveg'></Link>
+        <Link to='/aboutus'></Link>
+        <Link to='/refreshments'></Link>
+        <Link to='/signin'></Link>
+        <Link to='/signup'></Link>
+        <Link to='/'></Link>
+
+        <Routes>
+          <Route path="/home" element={<Home/>} />
+          <Route path="/veg" element={<Veg/>} />
+          <Route path="/nonveg" element={<NonVeg/>} />
+          <Route path="/aboutus" element={<AboutUs/>} />
+          <Route path="/refreshments" element={<Refreshments/>} />
+          <Route path="/signin" element={<SignIn/>} />
+          <Route path="/signup" element={<SignUp/>} />
+          <Route path="/" element={<ShopCategoryNav/>} />
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
+}
+export default App;

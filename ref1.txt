@@ -1,0 +1,187 @@
+import React from "react";
+import "./Refreshments.css";
+import ShopCategoryNav from "./ShopCategoryNav";
+
+const desserts = [
+  { name: "Chocolate Truffle Cake", description: "Rich chocolate · Bakery", size: "500 g", price: 499, badge: "POPULAR", image: "chocolatetruffle.webp" },
+  { name: "New York Cheesecake", description: "Creamy & classic · Bakery", size: "1 slice", price: 189, image: "newyorkcheese.jpg" },
+  { name: "Red Velvet Cupcake", description: "Soft, buttery & sweet · Bakery", size: "2 pcs", price: 149, image: "redvelvet.jpg" },
+  { name: "Belgian Chocolate Brownie", description: "Fudgy chocolate · Bakery", size: "2 pcs", price: 179, image: "BelgianChocolateBrownie.jpeg" },
+  { name: "Vanilla Bean Ice Cream", description: "Smooth & creamy · Frozen", size: "500 ml", price: 249, badge: "CHILLED", image: "Vanilla Bean Ice Cream.jpg" },
+  { name: "Mango Cheesecake", description: "Mango & cream cheese · Bakery", size: "1 slice", price: 199, image: "Mango Cheesecake.jpeg" },
+  { name: "Tiramisu Cup", description: "Coffee-soaked layers · Bakery", size: "1 cup", price: 179, image: "Tiramisu Cup.jpeg" },
+  { name: "Blueberry Muffin", description: "Baked with berries · Bakery", size: "2 pcs", price: 139, image: "Blueberry Muffin.jpeg" },
+  { name: "Chocolate Chip Cookies", description: "Crunchy & chocolatey · Bakery", size: "200 g", price: 129, image: "Chocolate Chip Cookies.jpeg" },
+  { name: "Gulab Jamun", description: "Soft & syrupy · Indian sweets", size: "6 pcs", price: 149, image: "Gulab Jamun.jpeg" },
+  { name: "Rasgulla", description: "Light & juicy · Indian sweets", size: "6 pcs", price: 139, image: "Rasgulla.jpeg" },
+  { name: "Kaju Katli", description: "Cashew-rich · Indian sweets", size: "250 g", price: 299, image: "Kaju Katli.webp" },
+  { name: "Motichoor Ladoo", description: "Traditional & festive · Indian sweets", size: "4 pcs", price: 159, image: "Motichoor Ladoo.avif" },
+  { name: "Chocolate Éclair", description: "Filled with chocolate cream · Bakery", size: "2 pcs", price: 169, image: "Chocolate Éclair.jpeg" },
+  { name: "Strawberry Tart", description: "Fresh berry & pastry · Bakery", size: "1 pc", price: 179, image: "Strawberry Tart.jpeg" },
+  { name: "Lemon Tart", description: "Bright citrus filling · Bakery", size: "1 pc", price: 169, image: "Lemon Tart.webp" },
+  { name: "Carrot Cake", description: "Spiced cake with cream · Bakery", size: "1 slice", price: 169, image: "Carrot Cake.jpeg" },
+  { name: "Cinnamon Roll", description: "Soft, warm & swirled · Bakery", size: "2 pcs", price: 159, image: "Cinnamon Roll.jpeg" },
+  { name: "Macarons", description: "Delicate French treats · Bakery", size: "6 pcs", price: 349, image: "Macarons.jpeg" },
+  { name: "Chocolate Mousse", description: "Light and silky · Chilled dessert", size: "1 cup", price: 149, image: "Chocolate Mousse.jpeg" },
+  { name: "Pistachio Kulfi", description: "Classic Indian frozen treat · Frozen", size: "2 pcs", price: 129, image: "Pistachio Kulfi.jpeg" },
+  { name: "Mango Kulfi", description: "Mango-rich frozen treat · Frozen", size: "2 pcs", price: 129, image: "Mango Kulfi.jpeg" },
+  { name: "Fruit Custard", description: "Seasonal fruit & cream · Chilled dessert", size: "250 g", price: 119, image: "Fruit Custard.jpeg" },
+  { name: "Rasmalai", description: "Soft cheese patties · Indian sweets", size: "4 pcs", price: 179, image: "Rasmalai.jpeg" },
+  { name: "Apple Pie", description: "Cinnamon apple filling · Bakery", size: "1 slice", price: 189, image: "Apple Pie.jpeg" },
+  { name: "Choco Lava Cake", description: "Warm molten centre · Bakery", size: "1 pc", price: 129, image: "Choco Lava Cake.jpeg" },
+  { name: "Doughnut", description: "Glazed and fluffy · Bakery", size: "2 pcs", price: 139, image: "Doughnut.jpeg" },
+  { name: "Panna Cotta", description: "Vanilla cream dessert · Chilled dessert", size: "1 cup", price: 169, image: "Panna Cotta.jpeg" },
+  { name: "Banoffee Pie", description: "Banana, caramel & cream · Bakery", size: "1 slice", price: 189, image: "Banoffee Pie.jpeg" },
+  { name: "Mixed Dessert Box", description: "A little bit of everything · Bakery", size: "6 pcs", price: 399, image: "Mixed Dessert Box.jpeg" },
+];
+
+const drinks = [
+  { name: "Fresh Orange Juice", description: "Freshly squeezed · Juice", size: "250 ml", price: 89, badge: "FRESH PICK", image: "Fresh Orange Juice.jpeg" },
+  { name: "Mango Smoothie", description: "Mango & yogurt · Smoothie", size: "300 ml", price: 129, image: "Mango Smoothie.jpeg" },
+  { name: "Cold Coffee", description: "Chilled coffee · Coffee", size: "300 ml", price: 119, badge: "POPULAR", image: "Cold Coffee.jpeg" },
+  { name: "Classic Lemonade", description: "Lemon & a hint of mint · Cooler", size: "300 ml", price: 79, image: "Classic Lemonade.jpeg" },
+  { name: "Masala Chai", description: "Indian spiced tea · Tea", size: "250 ml", price: 49, image: "Masala Chai.jpg" },
+  { name: "Matcha Latte", description: "Earthy green tea · Coffee", size: "250 ml", price: 149, image: "Matcha Latte.jpeg" },
+  { name: "Strawberry Milkshake", description: "Strawberries & milk · Shake", size: "300 ml", price: 139, image: "Strawberry Milkshake.jpeg" },
+  { name: "Chocolate Milkshake", description: "Chocolate & creamy milk · Shake", size: "300 ml", price: 139, image: "Chocolate Milkshake.jpeg" },
+  { name: "Watermelon Cooler", description: "Refreshing watermelon · Cooler", size: "300 ml", price: 89, image: "Watermelon Cooler.jpeg" },
+  { name: "Iced Peach Tea", description: "Peach & black tea · Tea", size: "300 ml", price: 99, image: "Iced Peach Tea.jpg" },
+  { name: "Coconut Water", description: "Naturally refreshing · Hydration", size: "200 ml", price: 59, image: "Coconut Water.jpeg" },
+  { name: "Pomegranate Juice", description: "Bright & fruity · Juice", size: "250 ml", price: 119, image: "Pomegranate Juice.jpg" },
+  { name: "Green Detox Juice", description: "Greens, apple & lemon · Juice", size: "250 ml", price: 129, image: "Green Detox Juice.avif" },
+  { name: "Vanilla Frappe", description: "Blended coffee treat · Coffee", size: "300 ml", price: 159, image: "Vanilla Frappe.jpeg" },
+  { name: "Mango Lassi", description: "Mango & yogurt · Indian drinks", size: "250 ml", price: 89, image: "Mango Lassi.jpeg" },
+  { name: "Sweet Lassi", description: "Cool & creamy · Indian drinks", size: "250 ml", price: 69, image: "Sweet Lassi.jpeg" },
+  { name: "Salted Lassi", description: "Lightly spiced yogurt · Indian drinks", size: "250 ml", price: 69, image: "Salted Lassi.jpeg" },
+  { name: "Blueberry Smoothie", description: "Blueberry & yogurt · Smoothie", size: "300 ml", price: 149, image: "Blueberry Smoothie.jpeg" },
+  { name: "Pineapple Juice", description: "Sweet tropical fruit · Juice", size: "250 ml", price: 99, image: "Pineapple Juice.jpeg" },
+  { name: "Iced Americano", description: "Bold chilled coffee · Coffee", size: "300 ml", price: 119, image: "iced Americano.jpeg" },
+  { name: "Strawberry Lemonade", description: "Berry & citrus cooler · Cooler", size: "300 ml", price: 109, image: "Strawberry Lemonade.jpg" },
+  { name: "Rose Milk", description: "Floral, chilled & creamy · Indian drinks", size: "250 ml", price: 79, image: "Rose Milk.webp" },
+  { name: "Cold Cocoa", description: "Chilled chocolate drink · Cocoa", size: "300 ml", price: 119, image: "Cold Cocoa.jpeg" },
+  { name: "Apple Mint Juice", description: "Apple with fresh mint · Juice", size: "250 ml", price: 99, image: "Apple Mint Juice.jpeg" },
+  { name: "Passion Fruit Cooler", description: "Tangy tropical cooler · Cooler", size: "300 ml", price: 129, image: "Passion Fruit Cooler.jpg" },
+  { name: "Espresso Tonic", description: "Coffee with sparkling tonic · Coffee", size: "250 ml", price: 149, image: "Espresso Tonic.jpeg" },
+  { name: "Turmeric Latte", description: "Golden milk & warm spices · Wellness", size: "250 ml", price: 119, image: "Turmeric Latte.webp" },
+  { name: "Classic Iced Tea", description: "Black tea, lemon & ice · Tea", size: "300 ml", price: 89, image: "Classic Iced Tea.jpeg" },
+  { name: "Mixed Fruit Smoothie", description: "A blend of seasonal fruits · Smoothie", size: "300 ml", price: 139, image: "Mixed Fruit Smoothie.jpeg" },
+];
+
+function ProductCard({ product, index }) {
+  return (
+    <article className="refresh-card" key={product.name}>
+      <div className="refresh-image-wrap">
+        <img
+          className="refresh-image"
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+        />
+        {product.badge && <span className="refresh-badge">{product.badge}</span>}
+        <span className="refresh-heart" aria-hidden="true">♡</span>
+      </div>
+
+      <div className="refresh-details">
+        <p className="refresh-category">{product.description}</p>
+        <h4 title={product.name}>{product.name}</h4>
+        <p className="refresh-size">{product.size}</p>
+        <div className="refresh-buy-row">
+          <p className="refresh-price">₹{product.price}</p>
+          <button
+            className="refresh-add-button"
+            type="button"
+            aria-label={`Add ${product.name} to basket`}
+          >
+            + <span>ADD</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Refreshments() {
+  return (
+    <main className="refresh-page">
+      <ShopCategoryNav activeCategory="refreshments" />
+      <section className="refresh-hero">
+        <div className="refresh-hero-copy">
+          <p className="refresh-kicker"><span /> A LITTLE JOY, DELIVERED</p>
+          <h1>Sweet treats.<br /><em>Sip-worthy moments.</em></h1>
+          <p className="refresh-intro">
+            Make snack time special with delightful desserts and refreshing
+            drinks, ready for your next little break.
+          </p>
+          <a className="refresh-hero-button" href="#refresh-products">
+            Find your favourite <span>↓</span>
+          </a>
+        </div>
+
+        <div className="refresh-hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=85"
+            alt="Freshly baked sweet treats"
+          />
+          <div className="refresh-photo-label">
+            <span>THE GOOD STUFF</span>
+            <b>Little joys, one bite at a time.</b>
+          </div>
+        </div>
+        <span className="refresh-hero-sparkle" aria-hidden="true">✳</span>
+      </section>
+
+      <section className="refresh-catalog" id="refresh-products">
+        <div className="refresh-heading">
+          <div>
+            <p className="refresh-kicker"><span /> SOMETHING DELICIOUS AWAITS</p>
+            <h2>Refreshments <em>for every mood.</em></h2>
+            <p>From your favourite desserts to an afternoon pick-me-up.</p>
+          </div>
+          <span className="refresh-count">60 treats to explore</span>
+        </div>
+
+        <nav className="refresh-tabs" aria-label="Refreshment categories">
+          <a className="active" href="#refresh-products">All <b>60</b></a>
+          <a href="#desserts">Desserts <b>30</b></a>
+          <a href="#drinks">Drinks <b>30</b></a>
+        </nav>
+
+        <div className="refresh-section-title" id="desserts">
+          <div>
+            <span>01</span>
+            <h3>Desserts</h3>
+            <p>A little something sweet.</p>
+          </div>
+          <span className="refresh-section-count">30 items</span>
+        </div>
+        <div className="refresh-grid">
+          {desserts.map((product, index) => (
+            <ProductCard key={product.name} product={product} index={index} />
+          ))}
+        </div>
+
+        <div className="refresh-section-title drinks-title" id="drinks">
+          <div>
+            <span>02</span>
+            <h3>Drinks</h3>
+            <p>Pour yourself a happy moment.</p>
+          </div>
+          <span className="refresh-section-count">30 items</span>
+        </div>
+        <div className="refresh-grid">
+          {drinks.map((product, index) => (
+            <ProductCard key={product.name} product={product} index={index} />
+          ))}
+        </div>
+      </section>
+
+      <footer className="refresh-footer">
+        <span>✳</span>
+        <b>Make room for a little delicious.</b>
+        <span>Good things are just a bite or sip away.</span>
+      </footer>
+    </main>
+  );
+}
+
+export default Refreshments;
